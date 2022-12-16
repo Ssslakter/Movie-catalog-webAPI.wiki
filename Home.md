@@ -1,3 +1,8 @@
+## Общее
+Проект представляет собой Backend для клиент-серверного приложения - каталога фильмов, frontend часть можно найти в другом репозитории. Проект выполнялся в рамках основ Web разработке в HITS
+
+Посмотреть общую информацию о проекте [можно на данной странице](https://github.com/Ssslakter/Movie-catalog-webAPI/wiki/Info#о-проекте)
+## VCS
 **В рамках разработки серверной части были применены следующие технологии VCS:**
 
 * Указание описания проделанной работы в коммитах
@@ -5,11 +10,15 @@
 * Использование Feature Branch Workflow
 
 Изначальный репозиторий находится на [GitLab](https://git.hits.tsu.ru/ChauninSlava-Projects/webNET-Hits-backend-aspnet-project-1) _(скорее всего у большинства не будет к нему доступа, поэтому дублирую всё в данный Github репозиторий)_
-### Детали
-* [Работа с токенами]()
-* [Исключения]()
+## Детали
+* [Работа с токенами](https://github.com/Ssslakter/Movie-catalog-webAPI/wiki/Работа-с-токенами)
+* [Исключения](https://github.com/Ssslakter/Movie-catalog-webAPI/wiki/Исключения)
 * [Модели данных]()
-* [Использование БД]()
+* Использование БД
+  * [Про Code first](https://github.com/Ssslakter/Movie-catalog-webAPI/wiki/Code-first)
+  * [ER схема предметной области]()
+  * [Диаграмма классов данная в спецификации]()
+  
 
 ## Стек технологий
 * Данное WEB API приложение написано на [ASP.NET Core 6.0](https://learn.microsoft.com/ru-ru/aspnet/core/tutorials/first-web-api?view=aspnetcore-6.0&tabs=visual-studio) 
