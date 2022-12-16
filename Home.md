@@ -13,11 +13,11 @@
 ## Детали
 * [Работа с токенами](https://github.com/Ssslakter/Movie-catalog-webAPI/wiki/Работа-с-токенами)
 * [Исключения](https://github.com/Ssslakter/Movie-catalog-webAPI/wiki/Исключения)
-* [Модели данных]()
+* [Модели данных](https://github.com/Ssslakter/Movie-catalog-webAPI/wiki/Модели-данных)
 * Использование БД
   * [Про Code first](https://github.com/Ssslakter/Movie-catalog-webAPI/wiki/Code-first)
-  * [ER схема предметной области]()
-  * [Диаграмма классов данная в спецификации]()
+  * [ER схема предметной области](https://github.com/Ssslakter/Movie-catalog-webAPI/wiki/ER-схема)
+  * [Диаграмма классов данная в спецификации](https://github.com/Ssslakter/Movie-catalog-webAPI/wiki/Диаграмма-классов)
   
 
 ## Стек технологий
