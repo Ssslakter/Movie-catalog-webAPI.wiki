@@ -1,4 +1,3 @@
-# Code first
 Для использования EntityFrameworkCore в проекте необходимо установить пакеты Microsoft.EntityFrameworkCore используя менеджер пакетов NuGet
 
 Подход Code First включает в себя несколько этапов
