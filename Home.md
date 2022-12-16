@@ -18,7 +18,17 @@
   * [Про Code first](https://github.com/Ssslakter/Movie-catalog-webAPI/wiki/Code-first)
   * [ER схема предметной области](https://github.com/Ssslakter/Movie-catalog-webAPI/wiki/ER-схема)
   * [Диаграмма классов данная в спецификации](https://github.com/Ssslakter/Movie-catalog-webAPI/wiki/Диаграмма-классов)
-  
+
+## Немного о CI/CD
+Данный бэкенд также использовался для лабораторной работы по CI/CD.
+1. Приложение сначала проходит стадию сборки
+2. Затем проходит некоторые базовые тесты, такие как, например, проверка на подключение к БД и корректная работа сервисов
+3. Далее идет окончательная сборка для деплой
+4. Собственно сам деплой на сервер, в моем случае деплой происходил на локальную машину с одним открытым портом
+
+Также стоит упомянуть, что первые 3 этапа происходят в [Docker](https://docs.docker.com/) контейнерах
+
+ Подробнее о нем можно почитать на [этой странице](https://github.com/Ssslakter/Movie-catalog-webAPI/wiki/CI-CD)
 
 ## Стек технологий
 * Данное WEB API приложение написано на [ASP.NET Core 6.0](https://learn.microsoft.com/ru-ru/aspnet/core/tutorials/first-web-api?view=aspnetcore-6.0&tabs=visual-studio) 
