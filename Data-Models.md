@@ -1,6 +1,7 @@
-Ниже представлены основные модели, использующиеся для хранения данных в БД, для обмена данными с клиентской частью приложения используются специальные модели DTO
+Below are the primary models used for data storage in the database. Special DTO models are used for data exchange with the client side of the application.
 
-Модель жанра:
+
+Genre Model:
 ```cs
  public class Genre
     {
@@ -11,7 +12,7 @@
     }
 ```
 
-Модель отзыва:
+Review Model:
 ```cs
 public class Review
     {
@@ -31,7 +32,7 @@ public class Review
     }
 ```
 
-Модель фильма:
+Movie Model:
 ```cs
 public class Movie
     {       
@@ -53,7 +54,7 @@ public class Movie
     }
 ```
 
-Модель пользователя:
+User Model:
 ```cs
  public class User
     {
