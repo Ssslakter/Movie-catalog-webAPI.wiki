@@ -1,13 +1,14 @@
-Для использования EntityFrameworkCore в проекте необходимо установить пакеты Microsoft.EntityFrameworkCore используя менеджер пакетов NuGet
+To use EntityFrameworkCore in a project, it is necessary to install the Microsoft.EntityFrameworkCore packages using the NuGet package manager.
 
-Подход Code First включает в себя несколько этапов
+The Code First approach includes several stages.
 
-### 1. Создание моделей данных
-Для создания моделей просто создаем классы данных указывая свойства различных типов. В примере ниже указан пример модели для пользователя.
+### 1. Creating Data Models
+To create models, simply create data classes specifying properties of various types. An example of a user model is given below.
 
-* Для реализации связи многие ко многим мы размещаем коллекцию сущностей в обоих классах моделей которые мы хотим связать. В примере у `User` есть коллекция `Movie` (у `Movie` также есть коллекция `User`)
-* Для связи 1 ко многим указывается свойство имеющее класс той сущности, ключ которой потом будет внешним ключем в базе данных
-* Для связи 1 к 1 достаточно просто добавить свойства с классами друг друга
+* To implement a many-to-many relationship, we place a collection of entities in both model classes we want to link. In the example, `User` has a collection of `Movie` (and `Movie` has a collection of `User` too).
+* For a one-to-many relationship, a property that has the class of the entity whose key will then be the foreign key in the database is specified.
+* For a one-to-one relationship, it is sufficient to simply add properties with each other's classes.
+
 ```cs
 public class User
     {
@@ -32,10 +33,11 @@ public class User
     }
 ```
 
-Как можно заметить у свойств можно указать атрибуты. Это удобный способ добавить различные ограничения целостности на данные, например **Requiered** требует чтобы свойство было обязательным. Подробнее про атрибуты(Data Annotations) можно почитать [здесь](https://learn.microsoft.com/en-us/ef/core/modeling/entity-properties?tabs=data-annotations%2Cwithout-nrt)
+As you can see, attributes can be specified for properties. This is a convenient way to add various data integrity constraints, for example, **Required** requires that the property be mandatory. You can read more about attributes (Data Annotations) [here](https://learn.microsoft.com/en-us/ef/core/modeling/entity-properties?tabs=data-annotations%2Cwithout-nrt).
 
-### 2. Создание контекста и подключение СУБД
-Для создания контекста наследуемся от класса DbContext, в свойствах указываем множества сущностей и передаем опции в конструктор.
+### 2. Creating Context and Connecting DBMS
+To create a context, we inherit from the DbContext class, specify the sets of entities in properties, and pass options to the constructor.
+
 ```cs
 public class MovieDBContext : DbContext
     {
@@ -51,22 +53,24 @@ public class MovieDBContext : DbContext
     }
 ```
 
-В опциях содержится информация о СУБД, которая будет использоваться, поэтому при добавлении контекста в программу нужно указать строку подключения, которую обычно хранят в файле **appsettings.json**
+The options contain information about the DBMS to be used, so when adding the context to the program, it is necessary to specify the connection string, which is usually stored in the **appsettings.json** file.
+
 ```json
 "ConnectionStrings": {
     "Default": "Server=localhost;Database=MovieDB;UserID=postgres;Password=postgres;"
   }
 ```
 
-Ниже пример такой строки для Postgresql и код для подключени контекста. Стоит заметить, что для конкртеной СУБД метод в опциях будет отличаться в зависимости от установленного NuGet пакета, который нужен для подключения к базе данных 
+Below is an example of such a string for PostgreSQL and code for connecting the context. It is worth noting that the method in the options will differ depending on the NuGet package installed, which is needed to connect to the database.
+
 ```cs
 var connection = builder.Configuration.GetConnectionString("default");
 builder.Services.AddDbContext<moviedbcontext>(opts => opts.UseNpgsql(connection));
 ```
 
-### 3. Создание миграции
-После создания моделей и подключения базы данных необходимо добавить модели в СУБД. Это делается с помощью миграции.
+### 3. Creating Migration
+After creating the models and connecting the database, it is necessary to add the models to the DBMS. This is done using migration.
 
-Достаточно вызвать в консоле менеджера пакетов команду **`Add-Migration <Название миграции>`**
+Simply call the **`Add-Migration <Migration Name>`** command in the package manager console.
 
-Для применения миграции нужно выполнить команду **`Update-Database`**
+To apply the migration, execute the command **`Update-Database`**.
