@@ -1,15 +1,15 @@
-## Как работает пайплайн?
-**Всего есть 4 стадии (Stages):**
-1. Сборка
-2. Тесты
-3. Отгрузка финальной сборки в регистр контейнеров
-4. Деплой
+## How does the pipeline work?
+**There are 4 stages in total:**
+1. Build
+2. Tests
+3. Shipping the final build to the container registry
+4. Deploy
 
-Примерно так выглядит весь пайплайн в GitLab. Здесь также есть этапы для поднятия GitLab Pages на Ruby. Они происходят независимо от результата основного пайплайна
+This is roughly what the entire pipeline looks like in GitLab. There are also stages for setting up GitLab Pages on Ruby. They occur regardless of the result of the main pipeline.
 ![image](https://user-images.githubusercontent.com/67190162/208038424-21ec393c-5951-4a64-802e-c7e6f9084c2a.png)
 
-### Используемые переменные
-Для более гибкой конфигурации пайплайна использовались глобальные переменные, а также некоторые переменные для конкретных типов работ:
+### Used Variables
+For more flexible pipeline configuration, global variables were used, as well as some variables for specific types of jobs:
 ```yml
 variables:
   VERSION: '0.1'
@@ -27,8 +27,8 @@ variables:
     RELEASE_BUILD_PATH: 'published'
     TARGET_OS: "linux"
 ```
-### Сборка
-На этапе сборки запускается диагностика кода с помощью линтера и проверяется билд, поэтому для образа используется dotnet sdk.
+### Build
+At the build stage, code diagnostics are run using a linter, and the build is checked, so a dotnet sdk image is used.
 ```yaml
 build_job:
   tags:
@@ -42,12 +42,12 @@ build_job:
     - dotnet build $PROJECT_PATH -o $RELEASE_BUILD_PATH -c $CONFIG --os $TARGET_OS --version-suffix $VERSION
 ```
 
-### Тесты
-На этапе тестов проверяется подключение к базе данных.
+### Tests
+At the test stage, the database connection is checked.
 
-Строка подключения берется из переменной проекта. (Так как доступ к БД есть только в локальной сети этот этап может пройти только один раннер на хосте, именно на нем стоят теги для тестирования)
+The connection string is taken from the project variable. (Since access to the DB is only available on the local network, this stage can only be passed by one runner on the host, it has the tags for testing)
 
-В качестве артефактов остаются логи тестирования
+Test logs remain as artifacts.
 ```yml
 test_job:
   tags:
@@ -74,10 +74,10 @@ test_job:
       - $LOG_PATH  # saving logs
 ```
 
-### Финальная сборка и отгрузка в регистр контейнеров
-Сборка практически ничем не отличается от 1 этапа, кроме наличия `publish`.
+### Final Build and Shipping to the Container Registry
+The build is almost no different from the first stage, except for the presence of `publish`.
 
-В следующем примере кода происходит авторизация по токену джобы и отправка в регистр
+In the following code example, authorization is done using the job token and sent to the registry.
 ```yml
 load_to_registry_job:
   extends:
@@ -97,8 +97,8 @@ load_to_registry_job:
   dependencies:
     - build_prod_job
 ```
-### Деплой
-Указываем стандартные параметры для работы приложения, подтягиваем образ из регистра контейнеров и запускаем приложение. В данном случае Runner в качестве среды использует не Docker, а обычный shell  
+### Deploy
+We specify standard parameters for the application to work, pull the image from the container registry, and launch the application. In this case, the Runner uses a regular shell as an environment instead of Docker.  
 ```yml
 deploy_job:
   environment: production
