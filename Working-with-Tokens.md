@@ -5,13 +5,13 @@ For token operations, the package `Microsoft.AspNetCore.Authentication.JwtBearer
 ```cs
 public class JwtConfigurations
     {
-        public const string Issuer = "MovieDBIssuer"; // издатель токена
+        public const string Issuer = "MovieDBIssuer"; // Token issuer
 
-        public const string Audience = "MovieDBClient"; // потребитель токена
+        public const string Audience = "MovieDBClient"; // Token consumer
 
-        private const string Key = "SuperSecretKeyTHISISMYSECRET!!!";   // ключ для шифрования
+        private const string Key = "SuperSecretKeyTHISISMYSECRET!!!";   // Key for encryption
 
-        public const int Lifetime = 120; // время жизни токена - 120 минут
+        public const int Lifetime = 120; // Token lifetime - 120 minutes
 
         public static SymmetricSecurityKey GetSymmetricSecurityKey()
         {
