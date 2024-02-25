@@ -1,39 +1,23 @@
-# О проекте
-**Данный проект является клиент-серверным приложением, каталогом фильмов.**
+# About the Project
+**This project is a client-server application, a movie catalog.**
 
-Клиентская часть представляет собой мобильное приложение под Andriod
+The client part is a mobile application for Android.
 
-Серверная часть представляется [Web API](https://www.tutorialsteacher.com/webapi/what-is-web-api), который взаимодействует с клиентом посредством http запросов
+The server part is represented by a [Web API](https://www.tutorialsteacher.com/webapi/what-is-web-api), which interacts with the client via HTTP requests.
 
-Дальнейшая разработка и поддержка не рассматривается
+Further development and support are not planned.
 
-**Базовые функции включают в себя возможности пользователей:**
+**Basic functions include user capabilities to:**
 
-* Просматривать списки фильмов с их описанием
-* Смотреть подробную информацию о фильмах при выборе фильма 
-* Регистрироваться в приложении
-* Оставлять, удалять, редактировать свои отзывы к фильмам, ставить оценки, в том числе анонимно
-* Добавлять фильмы в избранное и удалять их оттуда
-* Изменять информацию о своем профиле
+* View lists of movies with their descriptions.
+* Watch detailed information about movies when selecting a film.
+* Register in the application.
+* Leave, delete, and edit their reviews of movies, give ratings, including anonymously.
+* Add movies to favorites and remove them.
+* Change information about their profile.
 
-**Состав команды**
+**Team Composition**
 
-[Чаунин Вячеслав (Ssslakter)](https://github.com/Ssslakter) - Backend, Wiki, планирование, создание задач
+[Viacheslav Chaunin (Ssslakter)](https://github.com/Ssslakter) - Backend, Wiki, planning, task creation.
 
-[Батраков Олег (Cortuzz)](https://github.com/Cortuzz) - Mobile, Wiki, планирование, создание задач
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+[Oleg Batrakov (Cortuzz)](https://github.com/Cortuzz) - Mobile, Wiki, planning, task creation.
