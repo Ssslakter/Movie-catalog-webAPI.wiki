@@ -1,4 +1,3 @@
-Working with Tokens
 For token operations, the package `Microsoft.AspNetCore.Authentication.JwtBearer` is used.
 
 ### 1. First, create a configuration class for convenient modification of global parameters
