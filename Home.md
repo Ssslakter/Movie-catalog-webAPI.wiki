@@ -1,40 +1,40 @@
-## Общее
-Проект представляет собой Backend для клиент-серверного приложения - каталога фильмов, frontend часть можно найти в другом репозитории. Проект выполнялся в рамках основ Web разработке в HITS
+## Overview
+This project is a Backend for a client-server movie catalog application. The frontend part can be found in a separate repository. The project was executed as part of the core Web development program at HITS.
 
-Посмотреть общую информацию о проекте [можно на данной странице](https://github.com/Ssslakter/Movie-catalog-webAPI/wiki/Info#о-проекте)
+You can view general information about the project on [this page](https://github.com/Ssslakter/Movie-catalog-webAPI/wiki/Info#about-the-project).
 ## VCS
-**В рамках разработки серверной части были применены следующие технологии VCS:**
+**The following VCS technologies were employed in the development of the server side:**
 
-* Указание описания проделанной работы в коммитах
-* Унифицированное наименование веток названиями задач(Task-ов) 
-* Использование Feature Branch Workflow
+* Adding descriptions of the work done in commits
+* Unified naming of branches with task names (Tasks)
+* Usage of Feature Branch Workflow
 
-Изначальный репозиторий находится на [GitLab](https://git.hits.tsu.ru/ChauninSlava-Projects/webNET-Hits-backend-aspnet-project-1) _(скорее всего у большинства не будет к нему доступа, поэтому дублирую всё в данный Github репозиторий)_
-## Детали
-* [Работа с токенами](https://github.com/Ssslakter/Movie-catalog-webAPI/wiki/Работа-с-токенами)
-* [Исключения](https://github.com/Ssslakter/Movie-catalog-webAPI/wiki/Исключения)
-* [Модели данных](https://github.com/Ssslakter/Movie-catalog-webAPI/wiki/Модели-данных)
-* Использование БД
-  * [Про Code first](https://github.com/Ssslakter/Movie-catalog-webAPI/wiki/Code-first)
-  * [ER схема предметной области](https://github.com/Ssslakter/Movie-catalog-webAPI/wiki/ER-схема)
-  * [Диаграмма классов данная в спецификации](https://github.com/Ssslakter/Movie-catalog-webAPI/wiki/Диаграмма-классов)
+The original repository is located on [GitLab](https://git.hits.tsu.ru/ChauninSlava-Projects/webNET-Hits-backend-aspnet-project-1) _(most likely, many will not have access to it, hence I've duplicated everything in this Github repository)_
+## Details
+* [Working with tokens](https://github.com/Ssslakter/Movie-catalog-webAPI/wiki/Working-with-tokens)
+* [Exceptions](https://github.com/Ssslakter/Movie-catalog-webAPI/wiki/Exceptions)
+* [Data models](https://github.com/Ssslakter/Movie-catalog-webAPI/wiki/Data-models)
+* Using Database
+  * [About Code first](https://github.com/Ssslakter/Movie-catalog-webAPI/wiki/Code-first)
+  * [ER diagram of the domain](https://github.com/Ssslakter/Movie-catalog-webAPI/wiki/ER-diagram)
+  * [Class diagram provided in the specification](https://github.com/Ssslakter/Movie-catalog-webAPI/wiki/Class-diagram)
 
-## Немного о CI/CD
-Данный бэкенд также использовался для лабораторной работы по CI/CD.
-1. Приложение сначала проходит стадию сборки
-2. Затем проходит некоторые базовые тесты, такие как, например, проверка на подключение к БД и корректная работа сервисов
-3. Далее идет окончательная сборка для деплой
-4. Собственно сам деплой на сервер, в моем случае деплой происходил на локальную машину с одним открытым портом
+## A bit about CI/CD
+This backend was also used for a laboratory work on CI/CD.
+1. The application first undergoes a build stage.
+2. Then it passes some basic tests, such as database connection checks and correct operation of services.
+3. Next is the final assembly for deployment.
+4. Actual deployment to the server, in my case, the deployment was done on a local machine with one open port.
 
-Также стоит упомянуть, что первые 3 этапа происходят в [Docker](https://docs.docker.com/) контейнерах
+It's also worth mentioning that the first 3 stages take place in [Docker](https://docs.docker.com/) containers.
 
- Подробнее о нем можно почитать на [этой странице](https://github.com/Ssslakter/Movie-catalog-webAPI/wiki/CI-CD)
+ More details can be found on [this page](https://github.com/Ssslakter/Movie-catalog-webAPI/wiki/CI-CD).
 
-## Стек технологий
-* Данное WEB API приложение написано на [ASP.NET Core 6.0](https://learn.microsoft.com/ru-ru/aspnet/core/tutorials/first-web-api?view=aspnetcore-6.0&tabs=visual-studio) 
-* Для хранения данных используется СУБД [Postgresql 15.0](https://www.postgresql.org/)
-* Для интерпретации данных между БД и приложением используется [Entity Framework Core 2.0](https://www.entityframeworktutorial.net/efcore/entity-framework-core.aspx) с подходом Code First
-* Приложение использует архитектуру [MVC(Model View Controller)](https://en.wikipedia.org/wiki/Model%E2%80%93view%E2%80%93controller)
-* Авторизация реализована используя механизм [JWT](https://metanit.com/sharp/aspnet5/23.7.php)
-* Хранение недействительных токенов реализовано в [Redis](https://redis.io/)
-* Для разработки использовалась [Microsoft Visual Studio 2022](https://visualstudio.microsoft.com/ru/vs/)
+## Technology Stack
+* This WEB API application is written in [ASP.NET Core 6.0](https://learn.microsoft.com/en-us/aspnet/core/tutorials/first-web-api?view=aspnetcore-6.0&tabs=visual-studio) 
+* Data is stored using the DBMS [Postgresql 15.0](https://www.postgresql.org/)
+* [Entity Framework Core 2.0](https://www.entityframeworktutorial.net/efcore/entity-framework-core.aspx) with a Code First approach is used for data interpretation between the DB and the application.
+* The application uses [MVC (Model View Controller)](https://en.wikipedia.org/wiki/Model%E2%80%93view%E2%80%93controller) architecture.
+* Authorization is implemented using [JWT](https://metanit.com/sharp/aspnet5/23.7.php) mechanism.
+* Storage of invalid tokens is implemented in [Redis](https://redis.io/).
+* Development was carried out using [Microsoft Visual Studio 2022](https://visualstudio.microsoft.com/en/vs/).
