@@ -1,8 +1,8 @@
-### Изображение ER диаграммы предметной области:
+### Image of the ER diagram for the domain:
 
 ![ER](https://user-images.githubusercontent.com/67190162/208034902-ccf8eb2a-9073-4105-a31f-1feb1667a5ea.png)
 
-### Ниже представлены атрибуты множеств сущностей и множеств связей
+### Below are the attributes of entity sets and relationship sets
 
 * User(Name, BirthDate, UserName, Email, PasswordHash, Role, AvatarLink, Gender)
 
