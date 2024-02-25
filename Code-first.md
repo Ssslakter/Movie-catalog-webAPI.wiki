@@ -1,4 +1,4 @@
-To use EntityFrameworkCore in a project, it is necessary to install the Microsoft.EntityFrameworkCore packages using the NuGet package manager.
+To use EntityFrameworkCore in a project, it is necessary to install the `Microsoft.EntityFrameworkCore` packages using the NuGet package manager.
 
 The Code First approach includes several stages.
 
